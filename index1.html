@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Wellness Hub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            transition: background 0.4s, color 0.4s;
+            min-height: 100vh;
+        }
+        .section-card {
+            background: white;
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: background 0.4s, color 0.4s;
+        }
+        .dark-mode .section-card {
+            background: #1f2937; /* dark gray */
+            color: #f3f4f6;
+        }
+        .error {
+            color: #ef4444;
+            font-size: 0.875rem;
+        }
+        .navbar {
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.9);
+            transition: background 0.4s;
+        }
+        .dark-mode .navbar {
+            background: rgba(31, 41, 55, 0.9);
+        }
+        progress {
+            transition: background 0.4s;
+        }
+        /* Dark mode body */
+        .dark-mode {
+            background: linear-gradient(to bottom, #000000, #1a1a1a);
+            color: white;
+        }
+        /* Light mode body */
+        .light-mode {
+            background: linear-gradient(to bottom, #e0f2fe, #f3f4f6);
+            color: #1f2937;
+        }
+        /* Toggle button */
+        .toggle-btn {
+            background: #2563eb;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 9999px;
+            font-size: 0.875rem;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .toggle-btn:hover {
+            background:#2563eb;
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-800 light-mode">
+    <!-- Navbar -->
+    <nav class="navbar fixed top-0 w-full z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <h1 class="text-2xl font-bold text-blue-600">Daily Wellness Hub</h1>
+            <div class="flex items-center space-x-4">
+                <a href="#home" class="text-gray-600 hover:text-blue-600">Home</a>
+                <a href="#water" class="text-gray-600 hover:text-blue-600">Water</a>
+                <a href="#mood" class="text-gray-600 hover:text-blue-600">Mood</a>
+                <a href="#todo" class="text-gray-600 hover:text-blue-600">To-Do</a>
+                <a href="new1.html" class="text-gray-600 hover:text-blue-600" target="_blank">Fitness</a>
+                <a href="#contact" class="text-gray-600 hover:text-blue-600">Contact</a>
+                <button id="themeToggle" class="toggle-btn">🌙 Dark Mode</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen flex items-center justify-center pt-16">
+        <div class="text-center">
+            <h2 class="text-4xl font-extrabold sm:text-5xl" style="color:#0A2F5C">Your Daily Wellness Companion</h2>
+            <p class="mt-4 text-lg">Track your water intake, mood, tasks, and fitness goals in one place.</p>
+            <a href="#water" class="mt-6 inline-block bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700">Get Started</a>
+        </div>
+    </section>
+
+    <!-- Water Tracker -->
+    <section id="water" class="py-12 px-4 sm:px-6 lg:px-8">
+        <div class="section-card max-w-3xl mx-auto p-6">
+            <h2 class="text-2xl font-semibold mb-4">Water Intake</h2>
+            <p>Goal: 2000 ml (2 liters) per day</p>
+            <p>Current: <span id="waterTotal" class="font-medium">0</span> ml</p>
+            <progress id="waterProgress" value="0" max="2000" class="w-full h-4 mt-2 rounded"></progress>
+            <div class="mt-4 flex space-x-2">
+                <input type="number" id="waterInput" placeholder="Enter ml (e.g., 250)" min="0" class="border border-gray-300 rounded-lg p-2 w-full">
+                <button onclick="addWater()" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700">Add Water</button>
+                <button onclick="resetWater()" class="bg-gray-600 text-white px-4 py-2 rounded-lg hover:bg-gray-700">Reset</button>
+            </div>
+            <p id="waterError" class="error mt-2"></p>
+        </div>
+    </section>
+
+    <!-- Mood Tracker -->
+    <section id="mood" class="py-12 px-4 sm:px-6 lg:px-8">
+        <div class="section-card max-w-3xl mx-auto p-6">
+            <h2 class="text-2xl font-semibold mb-4">Mood Tracker</h2>
+            <p>Current Mood: <span id="currentMood" class="font-medium">Not set</span></p>
+            <div class="mt-4 flex space-x-2">
+                <select id="moodSelect" class="border border-gray-300 rounded-lg p-2 w-full">
+                    <option value="">Select Mood</option>
+                    <option value="Happy">Happy 😊</option>
+                    <option value="Neutral">Neutral 😐</option>
+                    <option value="Sad">Sad 😢</option>
+                    <option value="Excited">Excited 🎉</option>
+                    <option value="Tired">Tired 😴</option>
+                </select>
+                <button onclick="saveMood()" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700">Save Mood</button>
+            </div>
+            <p id="moodError" class="error mt-2"></p>
+        </div>
+    </section>
+
+    <!-- To-Do List -->
+    <section id="todo" class="py-12 px-4 sm:px-6 lg:px-8">
+        <div class="section-card max-w-3xl mx-auto p-6">
+            <h2 class="text-2xl font-semibold mb-4">To-Do List</h2>
+            <div class="flex space-x-2 mb-4">
+                <input type="text" id="todoInput" placeholder="Add a new task" class="border border-gray-300 rounded-lg p-2 w-full">
+                <button onclick="addTodo()" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700">Add Task</button>
+            </div>
+            <p id="todoError" class="error mb-2"></p>
+            <div id="todoList" class="space-y-2"></div>
+        </div>
+    </section>
+
+    <!-- Contact Form -->
+    <section id="contact" class="py-12 px-4 sm:px-6 lg:px-8">
+        <div class="section-card max-w-3xl mx-auto p-6">
+            <h2 class="text-2xl font-semibold mb-4">Contact Us</h2>
+            <p class="mb-4">Have questions or feedback? Reach out to us!</p>
+            <div class="space-y-4">
+                <input type="text" id="contactName" placeholder="Your Name" class="border border-gray-300 rounded-lg p-2 w-full">
+                <input type="email" id="contactEmail" placeholder="Your Email" class="border border-gray-300 rounded-lg p-2 w-full">
+                <textarea id="contactMessage" placeholder="Your Message" class="border border-gray-300 rounded-lg p-2 w-full h-32"></textarea>
+                <button onclick="submitContact()" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700">Send Message</button>
+            </div>
+            <p id="contactError" class="error mt-2"></p>
+            <p id="contactSuccess" class="text-green-600 mt-2"></p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-6">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <p>&copy; 2025 Daily Wellness Hub. All rights reserved.</p>
+            <p class="mt-2">Built with ❤️ for a healthier you.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Theme Toggle
+        const toggleBtn = document.getElementById('themeToggle');
+        toggleBtn.addEventListener('click', () => {
+            document.body.classList.toggle('dark-mode');
+            document.body.classList.toggle('light-mode');
+            if (document.body.classList.contains('dark-mode')) {
+                toggleBtn.textContent = '☀️ Light Mode';
+            } else {
+                toggleBtn.textContent = '🌙 Dark Mode';
+            }
+        });
+
+        // Your existing JS code for trackers...
+        document.addEventListener('DOMContentLoaded', () => {
+            loadWater();
+            loadMood();
+            loadTodos();
+        });
+        function addWater() {
+            const input = document.getElementById('waterInput');
+            const error = document.getElementById('waterError');
+            const totalSpan = document.getElementById('waterTotal');
+            const progress = document.getElementById('waterProgress');
+            const amount = parseInt(input.value);
+            if (isNaN(amount) || amount <= 0) {
+                error.textContent = 'Please enter a valid amount of water (ml).';
+                return;
+            }
+            error.textContent = '';
+            let total = parseInt(localStorage.getItem('waterTotal') || '0');
+            total += amount;
+            localStorage.setItem('waterTotal', total);
+            totalSpan.textContent = total;
+            progress.value = total;
+            input.value = '';
+        }
+        function resetWater() {
+            localStorage.setItem('waterTotal', '0');
+            document.getElementById('waterTotal').textContent = '0';
+            document.getElementById('waterProgress').value = 0;
+            document.getElementById('waterError').textContent = '';
+        }
+        function loadWater() {
+            const total = parseInt(localStorage.getItem('waterTotal') || '0');
+            document.getElementById('waterTotal').textContent = total;
+            document.getElementById('waterProgress').value = total;
+        }
+        function saveMood() {
+            const select = document.getElementById('moodSelect');
+            const error = document.getElementById('moodError');
+            const mood = select.value;
+            if (!mood) {
+                error.textContent = 'Please select a mood.';
+                return;
+            }
+            error.textContent = '';
+            localStorage.setItem('currentMood', mood);
+            document.getElementById('currentMood').textContent = mood;
+            select.value = '';
+        }
+        function loadMood() {
+            const mood = localStorage.getItem('currentMood') || 'Not set';
+            document.getElementById('currentMood').textContent = mood;
+        }
+        function addTodo() {
+            const input = document.getElementById('todoInput');
+            const error = document.getElementById('todoError');
+            const task = input.value.trim();
+            if (!task) {
+                error.textContent = 'Please enter a task.';
+                return;
+            }
+            error.textContent = '';
+            const todos = JSON.parse(localStorage.getItem('todos') || '[]');
+            todos.push({ task, completed: false });
+            localStorage.setItem('todos', JSON.stringify(todos));
+            input.value = '';
+            renderTodos();
+        }
+        function toggleTodo(index) {
+            const todos = JSON.parse(localStorage.getItem('todos') || '[]');
+            todos[index].completed = !todos[index].completed;
+            localStorage.setItem('todos', JSON.stringify(todos));
+            renderTodos();
+        }
+        function deleteTodo(index) {
+            const todos = JSON.parse(localStorage.getItem('todos') || '[]');
+            todos.splice(index, 1);
+            localStorage.setItem('todos', JSON.stringify(todos));
+            renderTodos();
+        }
+        function renderTodos() {
+            const todoList = document.getElementById('todoList');
+            const todos = JSON.parse(localStorage.getItem('todos') || '[]');
+            todoList.innerHTML = '';
+            todos.forEach((todo, index) => {
+                const div = document.createElement('div');
+                div.className = `flex items-center p-3 border-b ${todo.completed ? 'text-gray-500 line-through' : ''}`;
+                div.innerHTML = `
+                    <input type="checkbox" ${todo.completed ? 'checked' : ''} onclick="toggleTodo(${index})" class="mr-2">
+                    <span class="flex-1">${todo.task}</span>
+                    <button onclick="deleteTodo(${index})" class="bg-red-500 text-white px-3 py-1 rounded-lg hover:bg-red-600">Delete</button>
+                `;
+                todoList.appendChild(div);
+            });
+        }
+        function loadTodos() {
+            renderTodos();
+        }
+        function submitContact() {
+            const name = document.getElementById('contactName').value.trim();
+            const email = document.getElementById('contactEmail').value.trim();
+            const message = document.getElementById('contactMessage').value.trim();
+            const error = document.getElementById('contactError');
+            const success = document.getElementById('contactSuccess');
+            if (!name || !email || !message) {
+                error.textContent = 'Please fill out all fields.';
+                success.textContent = '';
+                return;
+            }
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                error.textContent = 'Please enter a valid email address.';
+                success.textContent = '';
+                return;
+            }
+            error.textContent = '';
+            success.textContent = 'Message sent successfully! We will get back to you soon.';
+            document.getElementById('contactName').value = '';
+            document.getElementById('contactEmail').value = '';
+            document.getElementById('contactMessage').value = '';
+            const contacts = JSON.parse(localStorage.getItem('contacts') || '[]');
+            contacts.push({ name, email, message, date: new Date().toISOString() });
+            localStorage.setItem('contacts', JSON.stringify(contacts));
+        }
+    </script>
+</body>
+</html>
